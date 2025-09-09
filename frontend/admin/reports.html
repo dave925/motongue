@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin • Reports</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <script>if (!sessionStorage.getItem('admin_token')) { window.location.replace('/admin/login.html'); }</script>
+</head>
+<body>
+  <main class="main">
+    <div class="container grid cols-2">
+      <section class="card">
+        <h2>Reports</h2>
+        <p class="help">Export mock CSVs (bookings, revenue, active users)</p>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem">
+          <button class="btn" id="rBookings">Export Bookings CSV</button>
+          <button class="btn" id="rRevenue">Export Revenue CSV</button>
+          <button class="btn" id="rUsers">Export Active Users CSV</button>
+        </div>
+      </section>
+      <section class="card"><h3>Preview</h3><pre id="preview" style="white-space:pre-wrap"></pre></section>
+    </div>
+  </main>
+  <script src="/js/api.mock.js"></script>
+  <script>
+    function download(filename, text) {
+      var a = document.createElement('a');
+      a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(text);
+      a.download = filename; a.click();
+    }
+    function toCSV(rows) { return rows.map(function(r){ return Object.values(r).join(','); }).join('\n'); }
+    document.getElementById('rBookings').addEventListener('click', function(){ var rows = MockApi.listBookings(); var csv=toCSV(rows); document.getElementById('preview').textContent=csv; download('bookings.csv', csv); });
+    document.getElementById('rRevenue').addEventListener('click', function(){ var rows = MockApi.listPayments().map(function(p){ return { user:p.userEmail, provider:p.provider, amount:p.amount, time:new Date(p.time).toISOString() }; }); var csv=toCSV(rows); document.getElementById('preview').textContent=csv; download('revenue.csv', csv); });
+    document.getElementById('rUsers').addEventListener('click', function(){ var rows = [{ user:'ama@example.com' }, { user:'yaw@example.com' }]; var csv=toCSV(rows); document.getElementById('preview').textContent=csv; download('active-users.csv', csv); });
+  </script>
+</body>
+</html>
+
+

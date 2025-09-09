@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin • Payments</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <style>table { width:100%; border-collapse: collapse; } th, td { padding: .6rem; border-bottom: 1px solid #e5e7eb; text-align:left; }</style>
+  <script>if (!sessionStorage.getItem('admin_token')) { window.location.replace('/admin/login.html'); }</script>
+</head>
+<body>
+  <main class="main">
+    <div class="container">
+      <section class="card">
+        <h2>Payments</h2>
+        <div class="divider"></div>
+        <table>
+          <thead><tr><th>User</th><th>Provider</th><th>Amount</th><th>Date</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+  <script src="/js/api.mock.js"></script>
+  <script>
+    function render(){
+      var tb = document.getElementById('rows');
+      var list = MockApi.listPayments();
+      tb.innerHTML = list.map(function(p){ return '<tr><td>'+p.userEmail+'</td><td>'+p.provider.toUpperCase()+'</td><td>$'+p.amount+'</td><td>'+new Date(p.time).toLocaleString()+'</td></tr>'; }).join('') || '<tr><td colspan="4" class="help">No payments</td></tr>';
+    }
+    render();
+  </script>
+</body>
+</html>
+
+

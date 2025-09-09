@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin • Content</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <script>if (!sessionStorage.getItem('admin_token')) { window.location.replace('/admin/login.html'); }</script>
+</head>
+<body>
+  <main class="main">
+    <div class="container grid cols-2">
+      <section class="card">
+        <h2>Homepage Banners</h2>
+        <form class="form">
+          <label>Banner Title<input class="input"></label>
+          <label>Banner Subtitle<input class="input"></label>
+          <button class="btn" type="button" onclick="alert('Saved (mock)')">Save</button>
+        </form>
+      </section>
+      <section class="card">
+        <h2>Course Descriptions</h2>
+        <form class="form">
+          <label>Language<select class="input"><option>Twi</option><option>Ga</option><option>Fante</option><option>Ewe</option></select></label>
+          <label>Description<textarea class="input" rows="6"></textarea></label>
+          <button class="btn" type="button" onclick="alert('Saved (mock)')">Save</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+
+

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Registration</title>
+</head>
+<body>
+    <h1>Test Registration</h1>
+    <button onclick="testRegistration()">Test Register</button>
+    <button onclick="testLogin()">Test Login</button>
+    <div id="result"></div>
+
+    <script>
+        const API_BASE = 'http://127.0.0.1/GHL/backend/api';
+        
+        async function getCsrfToken() {
+            const response = await fetch(API_BASE + '/csrf.php', {
+                method: 'GET',
+                credentials: 'include'
+            });
+            const data = await response.json();
+            return data.csrf_token;
+        }
+        
+        async function testRegistration() {
+            try {
+                const token = await getCsrfToken();
+                console.log('CSRF Token:', token);
+                
+                const response = await fetch(API_BASE + '/register.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': token
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        name: 'Test User',
+                        email: 'test' + Date.now() + '@example.com',
+                        username: 'testuser' + Date.now(),
+                        password: 'password123'
+                    })
+                });
+                
+                const result = await response.json();
+                console.log('Registration result:', result);
+                document.getElementById('result').innerHTML = '<pre>' + JSON.stringify(result, null, 2) + '</pre>';
+            } catch (error) {
+                console.error('Registration error:', error);
+                document.getElementById('result').innerHTML = 'Error: ' + error.message;
+            }
+        }
+        
+        async function testLogin() {
+            try {
+                const token = await getCsrfToken();
+                console.log('CSRF Token:', token);
+                
+                const response = await fetch(API_BASE + '/login.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': token
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        identity: 'test@example.com',
+                        password: 'password123'
+                    })
+                });
+                
+                const result = await response.json();
+                console.log('Login result:', result);
+                document.getElementById('result').innerHTML = '<pre>' + JSON.stringify(result, null, 2) + '</pre>';
+            } catch (error) {
+                console.error('Login error:', error);
+                document.getElementById('result').innerHTML = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

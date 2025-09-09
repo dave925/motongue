@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home • Akwaaba Languages</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/dark.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+</head>
+<body class="kente-bg">
+   <div id="header"></div>
+  <main class="main">
+    <div class="container">
+      <section class="card" style="text-align: center; margin-bottom: 2rem;">
+        <h1>Akwaaba! Welcome to Your Language Learning Journey</h1>
+        <p class="help">Discover the beauty of Ghanaian languages with expert tutors</p>
+        
+        <!-- Quick Navigation -->
+        <div class="quick-nav" style="text-align: center; margin: 1.5rem 0; padding: 1rem; background: rgba(255, 215, 0, 0.05); border-radius: var(--radius); border: 1px solid rgba(255, 215, 0, 0.2);">
+          <h4 style="margin-bottom: 1rem; color: var(--color-muted); font-size: 0.9rem;">🚀 Quick Access</h4>
+          <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+            <a href="./pages/about.html" class="btn ghost" style="margin: 0.2rem; padding: 0.4rem 0.8rem; font-size: 0.85rem;">ℹ️ About</a>
+            <a href="./pages/tutors.html" class="btn ghost" style="margin: 0.2rem; padding: 0.4rem 0.8rem; font-size: 0.85rem;">👨‍🏫 Find Tutors</a>
+            <a href="./pages/payments.html" class="btn ghost" style="margin: 0.2rem; padding: 0.4rem 0.8rem; font-size: 0.85rem;">💳 Payments</a>
+            <a href="./pages/profile.html" class="btn ghost" style="margin: 0.2rem; padding: 0.4rem 0.8rem; font-size: 0.85rem;">👤 Profile</a>
+          </div>
+        </div>
+        <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a class="btn" href="./pages/tutors.html">Find a Tutor</a>
+          <a class="btn secondary" href="./pages/about.html">Learn More</a>
+          <a class="btn ghost" href="./pages/profile.html">My Profile</a>
+        </div>
+      </section>
+      
+      <div class="grid cols-3">
+        <section class="card">
+          <h3>🎯 Your Progress</h3>
+          <p class="help">Track your learning journey</p>
+          <div style="margin: 1rem 0;">
+            <div class="progress-bar" style="background: #e5e7eb; height: 8px; border-radius: 4px;">
+              <div style="background: #10b981; height: 100%; width: 35%; border-radius: 4px;"></div>
+            </div>
+            <small class="help">35% Complete • Beginner Level</small>
+          </div>
+          <a href="./pages/profile.html" class="btn ghost">View Profile</a>
+        </section>
+        
+        <section class="card">
+          <h3>📚 Featured Languages</h3>
+          <div style="margin: 1rem 0;">
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+              <span class="chip" style="border-color: #f59e0b;">Twi</span>
+              <span class="chip" style="border-color: #ef4444;">Ga</span>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <span class="chip" style="border-color: #8b5cf6;">Fante</span>
+              <span class="chip" style="border-color: #06b6d4;">Ewe</span>
+            </div>
+          </div>
+          <a href="./pages/about.html" class="btn ghost">Learn More</a>
+        </section>
+        
+        <section class="card">
+          <h3>⭐ Quick Actions</h3>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem; margin: 1rem 0;">
+            <a href="./pages/tutors.html" class="btn ghost" style="text-align: left;">👨‍🏫 Find Tutors</a>
+            <a href="./pages/payments.html" class="btn ghost" style="text-align: left;">💳 Payments</a>
+            <a href="./pages/profile.html" class="btn ghost" style="text-align: left;">👤 Profile</a>
+          </div>
+        </section>
+      </div>
+      
+      <section class="card" style="margin-top: 2rem;">
+        <h3>Why Choose Akwaaba Languages?</h3>
+        <div class="grid cols-3" style="margin-top: 1rem;">
+          <div style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎓</div>
+            <h4>Expert Tutors</h4>
+            <p class="help">Learn from native speakers and certified language instructors</p>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">⏰</div>
+            <h4>Flexible Schedule</h4>
+            <p class="help">Book sessions that fit your busy lifestyle</p>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏆</div>
+            <h4>Proven Results</h4>
+            <p class="help">Structured courses from beginner to advanced levels</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="footer"></div>
+  
+  <script src="./js/ui.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/app.js"></script>
+  <script>
+    // Require authentication to access homepage
+    if (Auth.guard()) {
+      UI.mountLayout().then(function(){
+        var user = Auth.getUser();
+        if (user) {
+          // Personalize welcome message if user data is available
+          var welcomeEl = document.querySelector('h1');
+          if (welcomeEl && user.name) {
+            welcomeEl.textContent = 'Akwaaba, ' + user.name + '! Welcome to Your Language Learning Journey';
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

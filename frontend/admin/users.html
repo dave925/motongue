@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin • Users</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <style>table { width:100%; border-collapse: collapse; } th, td { padding: .6rem; border-bottom: 1px solid #e5e7eb; text-align:left; }</style>
+  <script>if (!sessionStorage.getItem('admin_token')) { window.location.replace('/admin/login.html'); }</script>
+</head>
+<body>
+  <main class="main">
+    <div class="container">
+      <section class="card">
+        <h2>Users</h2>
+        <div class="divider"></div>
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Ama Boateng</td><td>ama@example.com</td><td><span class="chip">Active</span></td><td><button class="btn ghost">Deactivate</button> <button class="btn">Reset Password</button></td></tr>
+            <tr><td>Yaw Mensah</td><td>yaw@example.com</td><td><span class="chip">Active</span></td><td><button class="btn ghost">Deactivate</button> <button class="btn">Reset Password</button></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+
+

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a Tutor • Akwaaba Languages</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/dark.css">
+</head>
+<body>
+  <div id="header"></div>
+  <main class="main">
+    <div class="container grid cols-2">
+      <section class="card">
+        <h2>New Booking</h2>
+        <form id="bookingForm" class="form" novalidate>
+          <label>Tutor
+            <select class="input" name="tutor" id="tutorSel" required></select>
+          </label>
+          <label>Date & Time
+            <input class="input" type="datetime-local" name="datetime" required>
+          </label>
+          <label>Language Level
+            <select class="input" name="level" required>
+              <option>Beginner</option>
+              <option>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+          </label>
+          <button class="btn" type="submit">Confirm Booking</button>
+        </form>
+        <div id="msg" class="help" style="margin-top:0.6rem"></div>
+      </section>
+      <section class="card">
+        <h3>Availability</h3>
+        <p class="help" id="avail">Select a tutor to view availability.</p>
+      </section>
+    </div>
+  </main>
+  <div id="footer"></div>
+  <script src="../js/ui.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/api.mock.js"></script>
+  <script>
+    if (Auth.guard()) {
+      UI.mountLayout().then(function(){
+        var sel = document.getElementById('tutorSel');
+        AppData.tutors.forEach(function (t) { var o=document.createElement('option'); o.value=String(t.id); o.textContent=t.name+' — '+t.language; sel.appendChild(o); });
+        var params = new URLSearchParams(location.search); var pid = params.get('tutor'); if (pid) sel.value = pid;
+        function showAvail(){ var t = AppData.tutors.find(function (x){return String(x.id)===sel.value;}); document.getElementById('avail').textContent = t ? (t.language+': '+t.availability.join(', ')) : 'Select a tutor'; }
+        sel.addEventListener('change', showAvail); showAvail();
+        document.getElementById('bookingForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var f = e.currentTarget;
+          var user = Auth.getUser();
+          var tutorId = Number(f.tutor.value);
+          var dt = f.datetime.value;
+          var level = f.level.value;
+          if (!dt) { alert('Please choose date & time'); return; }
+          var tutor = AppData.tutors.find(function (x){ return x.id===tutorId; });
+          var booking = MockApi.createBooking({ tutorId: tutorId, tutorName: tutor.name, language: tutor.language, datetime: dt, level: level, userEmail: user.email, status: 'Pending' });
+          document.getElementById('msg').textContent = 'Booked '+booking.tutorName+' on '+new Date(dt).toLocaleString()+'. Check My Bookings for details.';
+          f.reset();
+        });
+      });
+    }
+  </script>
+</body>
+</html>
+
+

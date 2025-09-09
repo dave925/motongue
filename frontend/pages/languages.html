@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Languages • Akwaaba Languages</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/dark.css">
+</head>
+<body>
+  <div id="header"></div>
+  <main class="main">
+    <div class="container grid cols-2">
+      <section class="card" style="grid-column:1/-1">
+        <h2>Courses</h2>
+        <p class="help">Twi, Ga, Fante, and Ewe — Beginner to Advanced</p>
+      </section>
+      <div id="courses" class="grid cols-2"></div>
+    </div>
+  </main>
+  <div id="footer"></div>
+  <script src="../js/ui.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/data.js"></script>
+  <script>
+    if (Auth.guard()) {
+      UI.mountLayout().then(function(){
+        var wrap = document.getElementById('courses');
+        AppData.languages.forEach(function (c) {
+          var el = document.createElement('div');
+          el.className = 'card fade-in';
+          el.innerHTML = '<h3>' + c.name + '</h3>' +
+            '<p class="help">Duration: ' + c.durationWeeks + ' weeks • Price: $' + c.price + '/wk</p>' +
+            '<div style="margin:.5rem 0">' + c.levels.map(function(l){return '<span class="chip" style="border-color:'+c.color+'">'+l+'</span>';}).join(' ') + '</div>' +
+            '<a class="btn" href="./tutors.html">Find Tutors</a>';
+          wrap.appendChild(el);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
+
+

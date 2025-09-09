@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutors • Akwaaba Languages</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/dark.css">
+</head>
+<body>
+  <div id="header"></div>
+  <main class="main">
+    <div class="container">
+      <section class="card card-gradient glow slide-up">
+        <h1 class="text-gradient">About Akwaaba Languages</h1>
+        <p class="help">Your gateway to learning Ghanaian languages</p>
+        
+        <!-- Quick Navigation -->
+        <div class="quick-nav" style="text-align: center; margin: 1.5rem 0; padding: 1rem; background: rgba(255, 215, 0, 0.05); border-radius: var(--radius); border: 1px solid rgba(255, 215, 0, 0.2);">
+          <h4 style="margin-bottom: 1rem; color: var(--color-muted); font-size: 0.9rem;">🚀 Quick Access</h4>
+          <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+            <a href="../home.html" class="btn ghost" style="margin: 0.2rem; padding: 0.4rem 0.8rem; font-size: 0.85rem;">🏠 Home</a>
+            <a href="./tutors.html" class="btn ghost" style="margin: 0.2rem; padding: 0.4rem 0.8rem; font-size: 0.85rem;">👨‍🏫 Find Tutors</a>
+            <a href="./payments.html" class="btn ghost" style="margin: 0.2rem; padding: 0.4rem 0.8rem; font-size: 0.85rem;">💳 Payments</a>
+            <a href="./profile.html" class="btn ghost" style="margin: 0.2rem; padding: 0.4rem 0.8rem; font-size: 0.85rem;">👤 Profile</a>
+          </div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="feature-grid" style="margin: 2rem 0;">
+          <div class="feature-card bounce-in">
+            <div class="feature-icon">🎯</div>
+            <h3>Our Mission</h3>
+            <p>To preserve and promote Ghanaian languages by connecting learners with expert native speakers and certified instructors. We believe language is the key to understanding culture, heritage, and building meaningful connections.</p>
+          </div>
+          
+          <div class="feature-card bounce-in" style="animation-delay: 0.2s;">
+            <div class="feature-icon">✨</div>
+            <h3>What We Offer</h3>
+            <ul style="text-align: left; margin-top: 1rem;">
+              <li><strong>Expert Tutors:</strong> Native speakers and certified language instructors</li>
+              <li><strong>Flexible Learning:</strong> One-on-one sessions that fit your schedule</li>
+              <li><strong>Cultural Context:</strong> Learn language alongside Ghanaian culture and traditions</li>
+              <li><strong>Structured Courses:</strong> From beginner basics to advanced fluency</li>
+            </ul>
+          </div>
+          
+          <div class="feature-card bounce-in" style="animation-delay: 0.4s;">
+            <div class="feature-icon">🗣️</div>
+            <h3>Languages We Teach</h3>
+            <div style="margin: 1rem 0;">
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; justify-content: center;">
+                <span class="language-chip chip-twi">🇬🇭 Twi (Akan)</span>
+                <span class="language-chip chip-ga">🇬🇭 Ga</span>
+              </div>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;">
+                <span class="language-chip chip-fante">🇬🇭 Fante</span>
+                <span class="language-chip chip-ewe">🇬🇭 Ewe</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="feature-card bounce-in" style="animation-delay: 0.6s;">
+            <div class="feature-icon">🏆</div>
+            <h3>Why Choose Us?</h3>
+            <p>With years of experience in language education and a deep understanding of Ghanaian culture, our platform offers authentic learning experiences that go beyond just vocabulary and grammar.</p>
+            
+            <div style="margin-top: 1.5rem;">
+              <a href="../home.html" class="btn btn-gradient glow pulse">Start Learning Today</a>
+              <a href="./tutors.html" class="btn btn-gold">Meet Our Tutors</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="hero-section" style="margin: 2rem -1rem -1rem; border-radius: var(--radius-lg);">
+          <h3 class="floating">Ready to Begin Your Journey?</h3>
+          <p style="opacity: 0.9; margin: 1rem 0;">Join thousands of learners discovering the beauty of Ghanaian languages</p>
+          <div class="grid cols-3" style="margin: 2rem auto; max-width: 600px;">
+            <div class="stat-card glass-effect">
+              <span class="stat-number">500+</span>
+              <span class="stat-label">Active Students</span>
+            </div>
+            <div class="stat-card glass-effect">
+              <span class="stat-number">50+</span>
+              <span class="stat-label">Expert Tutors</span>
+            </div>
+            <div class="stat-card glass-effect">
+              <span class="stat-number">4</span>
+              <span class="stat-label">Languages</span>
+            </div>
+          </div>
+          <div style="margin-top: 2rem;">
+            <a href="../home.html" class="btn btn-gold glow">Back to Home</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="footer"></div>
+  
+  <script src="../js/ui.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    if (Auth.guard()) {
+      UI.mountLayout();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Support • Akwaaba Languages</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/dark.css">
+</head>
+<body>
+  <div id="header"></div>
+  <main class="main">
+    <div class="container grid cols-2">
+      <section class="card">
+        <h2>Contact Support</h2>
+        <form id="supportForm" class="form">
+          <label>Subject<input class="input" name="subject" required></label>
+          <label>Message<textarea class="input" name="message" rows="5" required></textarea></label>
+          <button class="btn" type="submit">Send</button>
+        </form>
+        <div id="msg" class="help" style="margin-top:0.6rem"></div>
+      </section>
+      <section class="card">
+        <h3>Quick Links</h3>
+        <p><a class="btn" href="https://wa.me/233200000000" target="_blank" rel="noopener">WhatsApp Us</a></p>
+        <div class="divider"></div>
+        <h4>Our Office</h4>
+        <div class="help">Accra, Ghana</div>
+        <div style="height:220px;background:#e5e7eb;border-radius:12px;margin-top:.6rem;display:grid;place-items:center">Map Placeholder</div>
+      </section>
+    </div>
+  </main>
+  <div id="footer"></div>
+  <script src="../js/ui.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    if (Auth.guard()) {
+      UI.mountLayout().then(function(){
+        document.getElementById('supportForm').addEventListener('submit', function (e){ e.preventDefault(); document.getElementById('msg').textContent='Thanks! We will respond via email.'; e.currentTarget.reset(); });
+      });
+    }
+  </script>
+</body>
+</html>
+
+

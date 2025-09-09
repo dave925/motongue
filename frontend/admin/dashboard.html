@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin • Dashboard</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/dark.css">
+</head>
+<body>
+  <main class="main">
+    <div class="container grid cols-2">
+      <section class="card" style="grid-column:1/-1">
+        <h2>Admin Dashboard</h2>
+        <div style="display:flex;gap:.6rem;margin-top:.6rem;flex-wrap:wrap">
+          <a class="btn" href="/admin/tutors.html">Tutors</a>
+          <a class="btn" href="/admin/users.html">Users</a>
+          <a class="btn" href="/admin/bookings.html">Bookings</a>
+          <a class="btn" href="/admin/payments.html">Payments</a>
+          <a class="btn" href="/admin/reports.html">Reports</a>
+          <a class="btn" href="/admin/content.html">Content</a>
+          <button class="btn secondary" id="logout">Logout</button>
+        </div>
+      </section>
+      <section class="card"><h3>Stats</h3><p class="help">Coming soon.</p></section>
+      <section class="card"><h3>Recent Activity</h3><p class="help">Coming soon.</p></section>
+    </div>
+  </main>
+  <script>
+    if (!sessionStorage.getItem('admin_token')) { window.location.replace('/admin/login.html'); }
+    document.getElementById('logout').addEventListener('click', function(){ sessionStorage.removeItem('admin_token'); window.location.href='/admin/login.html'; });
+  </script>
+</body>
+</html>
+
+

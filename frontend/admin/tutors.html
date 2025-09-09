@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin • Tutors</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <style>
+    table { width:100%; border-collapse: collapse; }
+    th, td { padding: .6rem; border-bottom: 1px solid #e5e7eb; text-align: left; }
+  </style>
+  <script>if (!sessionStorage.getItem('admin_token')) { window.location.replace('/admin/login.html'); }</script>
+</head>
+<body>
+  <main class="main">
+    <div class="container">
+      <section class="card">
+        <h2>Tutors</h2>
+        <div style="margin:.6rem 0;display:flex;gap:.6rem;flex-wrap:wrap">
+          <button class="btn" id="add">Add Tutor</button>
+        </div>
+        <div class="divider"></div>
+        <div class="grid cols-1">
+          <table>
+            <thead><tr><th>Name</th><th>Language</th><th>Rating</th><th>Availability</th><th></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="/js/data.js"></script>
+  <script>
+    function render(){
+      var tb = document.getElementById('rows');
+      tb.innerHTML = AppData.tutors.map(function(t){ return '<tr><td>'+t.name+'</td><td>'+t.language+'</td><td>'+t.rating+'</td><td>'+t.availability.join(', ')+'</td><td><button class="btn ghost">Edit</button> <button class="btn secondary">Delete</button></td></tr>'; }).join('');
+    }
+    render();
+    document.getElementById('add').addEventListener('click', function(){ alert('Add tutor form (to be implemented with backend).'); });
+  </script>
+</body>
+</html>
+
+
